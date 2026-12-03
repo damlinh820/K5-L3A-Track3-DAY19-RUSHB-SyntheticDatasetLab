@@ -1,0 +1,68 @@
+{
+  "tasks": 17,
+  "attempts_per_task": [
+    5
+  ],
+  "total_runs": 85,
+  "pass": 70,
+  "fail": 15,
+  "pass_rate": 0.8235,
+  "accepted_after_dedupe": 23,
+  "duplicates_removed": 47,
+  "rejected": 15,
+  "tasks_all_pass": [
+    "t01_filter",
+    "t02_count",
+    "t03_avg_null",
+    "t04_join",
+    "t05_groupby",
+    "t06_having",
+    "t07_topn",
+    "t08_antijoin",
+    "t09_null_city",
+    "t10_dates",
+    "t11_subquery",
+    "t12_leftjoin",
+    "t14_vip_share",
+    "t16_never_electronics"
+  ],
+  "tasks_all_fail": [
+    "t13_window_top1",
+    "t15_repeat_months",
+    "t17_mom_diff"
+  ],
+  "tasks_mixed": 0,
+  "per_task_pass": {
+    "t01_filter": "5/5",
+    "t02_count": "5/5",
+    "t03_avg_null": "5/5",
+    "t04_join": "5/5",
+    "t05_groupby": "5/5",
+    "t06_having": "5/5",
+    "t07_topn": "5/5",
+    "t08_antijoin": "5/5",
+    "t09_null_city": "5/5",
+    "t10_dates": "5/5",
+    "t11_subquery": "5/5",
+    "t12_leftjoin": "5/5",
+    "t13_window_top1": "0/5",
+    "t14_vip_share": "5/5",
+    "t15_repeat_months": "0/5",
+    "t16_never_electronics": "5/5",
+    "t17_mom_diff": "0/5"
+  },
+  "fail_reasons": {
+    "ROW_COUNT_MISMATCH": 10,
+    "EMPTY_RESULT": 5
+  },
+  "models": [
+    "gpt-4o-mini"
+  ],
+  "generation_configs": [
+    {
+      "provider": "openai",
+      "sampling_seed": 0,
+      "temperature": 0.7
+    }
+  ]
+}

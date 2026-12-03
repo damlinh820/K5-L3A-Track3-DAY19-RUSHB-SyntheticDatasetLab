@@ -1,0 +1,49 @@
+{
+  "tasks": 10,
+  "attempts_per_task": [
+    3
+  ],
+  "total_runs": 30,
+  "pass": 24,
+  "fail": 6,
+  "pass_rate": 0.8,
+  "accepted_after_dedupe": 16,
+  "duplicates_removed": 8,
+  "rejected": 6,
+  "tasks_all_pass": [
+    "t01_filter",
+    "t02_count",
+    "t04_join",
+    "t08_antijoin"
+  ],
+  "tasks_all_fail": [],
+  "tasks_mixed": 6,
+  "per_task_pass": {
+    "t01_filter": "3/3",
+    "t02_count": "3/3",
+    "t03_avg_null": "2/3",
+    "t04_join": "3/3",
+    "t05_groupby": "2/3",
+    "t06_having": "2/3",
+    "t07_topn": "2/3",
+    "t08_antijoin": "3/3",
+    "t09_null_city": "2/3",
+    "t10_dates": "2/3"
+  },
+  "fail_reasons": {
+    "ROW_COUNT_MISMATCH": 2,
+    "VALUE_MISMATCH": 2,
+    "EMPTY_RESULT": 1,
+    "REJECT_MULTI_STATEMENT": 1
+  },
+  "models": [
+    "simulated-noisy-model-v1"
+  ],
+  "generation_configs": [
+    {
+      "provider": "mock",
+      "sampling_seed": 0,
+      "temperature": 0.8
+    }
+  ]
+}

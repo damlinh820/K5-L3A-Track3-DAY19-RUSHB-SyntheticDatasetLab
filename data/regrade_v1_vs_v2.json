@@ -1,0 +1,133 @@
+{
+  "runs": 72,
+  "v1_PASS": 62,
+  "v1_FAIL": 8,
+  "v1_CRASH": 2,
+  "v2_PASS": 49,
+  "v2_FAIL": 23,
+  "verdicts_changed_v1_to_v2": 15,
+  "v1_PASS_but_v2_FAIL": 13,
+  "v1_FAIL_or_CRASH_but_v2_PASS": 0,
+  "changes": [
+    {
+      "task_id": "t01_filter",
+      "attempt": 3,
+      "v1": "PASS",
+      "v2": "FAIL",
+      "v2_reason_code": "ROW_COUNT_MISMATCH",
+      "sql": "SELECT name FROM customers WHERE city = 'Hanoi'"
+    },
+    {
+      "task_id": "t03_avg_null",
+      "attempt": 1,
+      "v1": "PASS",
+      "v2": "FAIL",
+      "v2_reason_code": "EMPTY_RESULT",
+      "sql": "SELECT name FROM customers WHERE 1 = 0"
+    },
+    {
+      "task_id": "t05_groupby",
+      "attempt": 2,
+      "v1": "PASS",
+      "v2": "FAIL",
+      "v2_reason_code": "REJECT_MULTI_STATEMENT",
+      "sql": "SELECT p.category, SUM(o.qty) AS total_qty FROM orders o JOIN products p ON p.id = o.product_id WHER"
+    },
+    {
+      "task_id": "t06_having",
+      "attempt": 1,
+      "v1": "PASS",
+      "v2": "FAIL",
+      "v2_reason_code": "ROW_COUNT_MISMATCH",
+      "sql": "SELECT city, COUNT(*) AS n FROM customers WHERE city IS NOT NULL GROUP BY city HAVING COUNT(*) >= 4"
+    },
+    {
+      "task_id": "t06_having",
+      "attempt": 3,
+      "v1": "PASS",
+      "v2": "FAIL",
+      "v2_reason_code": "REJECT_MULTI_STATEMENT",
+      "sql": "SELECT city, COUNT(*) AS n FROM customers WHERE city IS NOT NULL GROUP BY city HAVING COUNT(*) > 4; "
+    },
+    {
+      "task_id": "t07_topn",
+      "attempt": 4,
+      "v1": "CRASH",
+      "v2": "FAIL",
+      "v2_reason_code": "SQL_ERROR",
+      "sql": "SELECT c.name, ROUND(SUM(o.qty * p.price), 2) AS total FORM customers c JOIN orders o ON o.customer_"
+    },
+    {
+      "task_id": "t08_antijoin",
+      "attempt": 5,
+      "v1": "PASS",
+      "v2": "FAIL",
+      "v2_reason_code": "ORDER_MISMATCH",
+      "sql": "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders) ORDER BY name DESC"
+    },
+    {
+      "task_id": "t09_null_city",
+      "attempt": 2,
+      "v1": "PASS",
+      "v2": "FAIL",
+      "v2_reason_code": "VALUE_MISMATCH",
+      "sql": "SELECT * FROM (VALUES (7))"
+    },
+    {
+      "task_id": "t10_dates",
+      "attempt": 2,
+      "v1": "PASS",
+      "v2": "FAIL",
+      "v2_reason_code": "ROW_COUNT_MISMATCH",
+      "sql": "SELECT substr(order_date, 1, 7) AS month, COUNT(*) AS n FROM orders WHERE order_date BETWEEN '2024-0"
+    },
+    {
+      "task_id": "t10_dates",
+      "attempt": 3,
+      "v1": "PASS",
+      "v2": "FAIL",
+      "v2_reason_code": "ROW_COUNT_MISMATCH",
+      "sql": "SELECT substr(order_date, 1, 7) AS month, COUNT(*) AS n FROM orders WHERE order_date BETWEEN '2024-0"
+    },
+    {
+      "task_id": "t10_dates",
+      "attempt": 5,
+      "v1": "PASS",
+      "v2": "FAIL",
+      "v2_reason_code": "EMPTY_RESULT",
+      "sql": "SELECT name FROM customers WHERE 1 = 0"
+    },
+    {
+      "task_id": "t12_leftjoin",
+      "attempt": 0,
+      "v1": "PASS",
+      "v2": "FAIL",
+      "v2_reason_code": "ROW_COUNT_MISMATCH",
+      "sql": "SELECT c.name, COUNT(o.id) AS n FROM customers c JOIN orders o ON o.customer_id = c.id WHERE c.vip ="
+    },
+    {
+      "task_id": "t12_leftjoin",
+      "attempt": 2,
+      "v1": "CRASH",
+      "v2": "FAIL",
+      "v2_reason_code": "SQL_ERROR",
+      "sql": "SELECT c.name, COUNT(o.id) AS n FORM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE c."
+    },
+    {
+      "task_id": "t12_leftjoin",
+      "attempt": 3,
+      "v1": "PASS",
+      "v2": "FAIL",
+      "v2_reason_code": "REJECT_MULTI_STATEMENT",
+      "sql": "SELECT c.name, COUNT(o.id) AS n FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE c."
+    },
+    {
+      "task_id": "t12_leftjoin",
+      "attempt": 4,
+      "v1": "PASS",
+      "v2": "FAIL",
+      "v2_reason_code": "VALUE_MISMATCH",
+      "sql": "SELECT c.name, COUNT(*) AS n FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE c.vip"
+    }
+  ]
+}

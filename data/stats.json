@@ -1,0 +1,52 @@
+{
+  "tasks": 12,
+  "attempts_per_task": [
+    6
+  ],
+  "total_runs": 72,
+  "pass": 49,
+  "fail": 23,
+  "pass_rate": 0.6806,
+  "accepted_after_dedupe": 24,
+  "duplicates_removed": 25,
+  "rejected": 23,
+  "tasks_all_pass": [
+    "t02_count",
+    "t04_join",
+    "t11_subquery"
+  ],
+  "tasks_all_fail": [],
+  "tasks_mixed": 9,
+  "per_task_pass": {
+    "t01_filter": "4/6",
+    "t02_count": "6/6",
+    "t03_avg_null": "3/6",
+    "t04_join": "6/6",
+    "t05_groupby": "4/6",
+    "t06_having": "4/6",
+    "t07_topn": "3/6",
+    "t08_antijoin": "5/6",
+    "t09_null_city": "4/6",
+    "t10_dates": "3/6",
+    "t11_subquery": "6/6",
+    "t12_leftjoin": "1/6"
+  },
+  "fail_reasons": {
+    "ROW_COUNT_MISMATCH": 8,
+    "VALUE_MISMATCH": 7,
+    "REJECT_MULTI_STATEMENT": 3,
+    "EMPTY_RESULT": 2,
+    "SQL_ERROR": 2,
+    "ORDER_MISMATCH": 1
+  },
+  "models": [
+    "simulated-noisy-model-v1"
+  ],
+  "generation_configs": [
+    {
+      "provider": "mock",
+      "sampling_seed": 0,
+      "temperature": 0.8
+    }
+  ]
+}
