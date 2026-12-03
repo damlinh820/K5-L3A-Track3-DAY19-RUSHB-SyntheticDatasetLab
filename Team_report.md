@@ -1,5 +1,5 @@
 # BÁO CÁO THỰC HÀNH LAB 19: XÂY DỰNG SQL QUERY ENVIRONMENT & TẠO DATASET TỔNG HỢP
-
+- **Số thành viên** 1
 - **Họ và tên:** Đàm Tuấn Linh
 - **Mã học viên:** 2A202603624
 - **Lớp:** L3 · Track 3A — AI20K · Cohort 5 · Phase 2
